@@ -7,6 +7,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q ZXBot-Full.zip
+      - name: Perbaiki link nodejs-mobile
+        run: |
+          sed -i 's#github.com/nodejs/nodejs-mobile#github.com/nodejs-mobile/nodejs-mobile#' ZXBot-Full/setup.sh
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: actions/setup-node@v4
