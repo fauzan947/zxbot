@@ -1,0 +1,21 @@
+name: Build ZX BOT APK
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q ZXBot-Full.zip
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '18' }
+      - run: cd ZXBot-Full && bash setup.sh
+      - uses: gradle/actions/setup-gradle@v3
+        with: { gradle-version: '8.5' }
+      - run: cd ZXBot-Full && gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZXBot-APK
+          path: ZXBot-Full/app/build/outputs/apk/debug/*.apk
